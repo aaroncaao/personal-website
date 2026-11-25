@@ -32,6 +32,8 @@ test('desktop and mobile layout, accessibility and screenshots', async ({ page }
     await page.goto('/');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByTitle('Aaron Cao résumé PDF')).toBeVisible();
+    await expect(page.locator('.resume-sheet')).toBeHidden();
     const framedImages = page.locator('.image-frame img');
     await expect(framedImages).toHaveCount(4);
     for (const image of await framedImages.all()) {
@@ -73,6 +75,8 @@ test('mobile navigation, escape, citation round trip and keyboard entry', async 
   await expect(page).toHaveURL(/#ref-2$/);
   await page.getByRole('button', { name: 'Return to first citation of reference 2' }).click();
   await expect(page.locator('[data-citation="2"]').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-citation="2"]').first()).toBeFocused();
   await page.evaluate(() => { window.print = () => { document.body.dataset.printCalled = 'true'; }; });
   await page.getByRole('button', { name: 'Print / save PDF' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-print-called', 'true');
@@ -85,22 +89,25 @@ test('résumé, download and print control work', async ({ page, request }) => {
   expect(response.headers()['content-type']).toContain('application/pdf');
   const uploadedResume = await request.get('/NCAS_RESUME.pdf');
   expect(await response.body()).toEqual(await uploadedResume.body());
-  await expect(page.getByTitle('Aaron Cao résumé PDF')).toBeVisible();
-  await expect(page.getByTitle('Aaron Cao résumé PDF')).toHaveAttribute('src', /NCAS_RESUME\.pdf#view=FitH$/);
+  const resumeSheet = page.getByRole('article', { name: 'Aaron Cao résumé' });
+  const resumeViewer = page.getByTitle('Aaron Cao résumé PDF');
+  await expect(resumeViewer).toBeVisible();
+  await expect(resumeViewer).toHaveAttribute('src', /NCAS_RESUME\.pdf#view=FitH$/);
   await expect(page.getByRole('link', { name: 'Open résumé PDF' })).toHaveAttribute('href', /NCAS_RESUME\.pdf$/);
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('link', { name: 'Download résumé' }).click(),
   ]);
   expect(download.suggestedFilename()).toBe('AaronCao_NCAS_Student_Challenge_Resume.pdf');
-  await expect(page.locator('.resume-sheet')).toBeHidden();
   await page.emulateMedia({ media: 'print' });
-  await expect(page.getByRole('article', { name: 'Aaron Cao résumé' })).toContainText('Statistics Teaching Assistant and Peer Tutor');
-  await expect(page.getByTitle('Aaron Cao résumé PDF')).toBeHidden();
+  await expect(resumeSheet).toContainText('Statistics Teaching Assistant and Peer Tutor');
+  await expect(resumeViewer).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Open résumé PDF' })).toBeHidden();
   await page.emulateMedia({ media: 'screen' });
   await page.goto('/?view=resume');
   await expect(page).toHaveURL(/view=resume/);
-  await expect(page.getByTitle('Aaron Cao résumé PDF')).toBeVisible();
+  await expect(resumeViewer).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open résumé PDF' })).toHaveAttribute('href', /NCAS_RESUME\.pdf$/);
   await page.evaluate(() => { window.print = () => { document.body.dataset.printCalled = 'true'; }; });
   await page.getByRole('button', { name: 'Print résumé' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-print-called', 'true');

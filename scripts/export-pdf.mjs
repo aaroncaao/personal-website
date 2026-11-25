@@ -40,7 +40,7 @@ try {
   const visibleContent = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3, main h4, main p:not(.resume-contact), main figcaption, .hero-context, .hero-foot, .resume-contact > *, .resume-group strong, .resume-position li, .resume-position>div>span, .pathway-diagram>div>span, table th, table td, .timeline-date, .references-list li>div')].map(element => element.textContent.trim()).filter(Boolean));
   await writeFile('output/website-content.json', JSON.stringify(visibleContent, null, 2));
   const report = await page.evaluate(() => ({
-    summaryWords: document.querySelector('[data-content="summary"]').textContent.trim().split(/\s+/).length,
+    summaryWords: document.querySelector('[data-content="summary"]').innerText.trim().split(/\s+/).length,
     skills: document.querySelectorAll('.skill-row').length,
     experiences: document.querySelectorAll('.project').length,
     references: document.querySelectorAll('.references-list li').length,

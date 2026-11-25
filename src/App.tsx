@@ -22,7 +22,7 @@ function Cited({ text }: { text: string }) {
 }
 
 function Connection({ children }: { children: string }) {
-  return <p className="connection"><span>NASA connection</span><Cited text={children} /></p>;
+  return <p className="connection"><span className="connection-label">NASA connection</span>{' '}<span><Cited text={children} /></span></p>;
 }
 
 function ImageFrame({ image, portrait = false }: { image: PortfolioImage; portrait?: boolean }) {
@@ -41,9 +41,12 @@ function ResumeViewer() {
   return <iframe className="resume-viewer" title="Aaron Cao résumé PDF" src={`${resumePdf}#view=FitH`} loading="lazy" />;
 }
 
-function ResumeSheet() {
+function ResumeSheet({ standalone = false }: { standalone?: boolean }) {
+  const NameHeading = standalone ? 'h1' : 'h3';
+  const GroupHeading = standalone ? 'h2' : 'h4';
+
   return <article className="resume-sheet" aria-label={`${resume.name} résumé`}>
-    <div className="resume-heading"><h3>{resume.name}</h3></div>
+    <div className="resume-heading"><NameHeading>{resume.name}</NameHeading></div>
     <p className="resume-contact">
       <span>{resume.location}</span>
       <a href={`tel:${resume.phone.replace(/\D/g, '')}`}>{resume.phone}</a>
@@ -51,7 +54,7 @@ function ResumeSheet() {
       {resume.profiles.map(profile => <a key={profile.label} href={profile.url}>{profile.label}</a>)}
     </p>
     {resumeSections.map(section => <div className="resume-group" key={section.title}>
-      <h4>{section.title}</h4>
+      <GroupHeading>{section.title}</GroupHeading>
       {section.entries.map(entry => <div className="resume-position" key={entry.title ?? section.title}>
         {entry.title && <div><strong>{entry.title}</strong><span>{entry.date}</span></div>}
         {entry.role && <p>{entry.role}</p>}
@@ -63,27 +66,47 @@ function ResumeSheet() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('summary');
+  const [active, setActive] = useState<string>();
   const resumeOnly = new URLSearchParams(window.location.search).get('view') === 'resume';
 
   useEffect(() => {
     if (resumeOnly) { document.title = 'Aaron Cao — NCAS Student Challenge — Résumé'; return; }
     const update = () => {
+      const { scrollHeight } = document.documentElement;
+      if (window.scrollY + window.innerHeight >= scrollHeight - 2) {
+        setActive('references');
+        return;
+      }
       const visible = sections.filter(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 150);
-      setActive(visible.at(-1)?.[0] ?? 'summary');
+      setActive(visible.at(-1)?.[0]);
     };
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); document.getElementById('menu-toggle')?.focus(); } };
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('keydown', escape);
+    window.addEventListener('resize', update);
     update();
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('keydown', escape); };
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [resumeOnly]);
 
-  if (resumeOnly) return <main className="resume-only"><div className="resume-only-actions"><a href="./" className="text-link">Back to portfolio</a><button className="button" onClick={() => window.print()}>Print résumé <Arrow /></button></div><ResumeViewer /><ResumeSheet /></main>;
+  if (resumeOnly) return <main className="resume-only">
+    <div className="resume-only-actions">
+      <a href="./" className="text-link">Back to portfolio</a>
+      <a href={resumePdf} className="text-link">Open résumé PDF <Arrow diagonal /></a>
+      <button className="button" onClick={() => window.print()}>Print résumé <Arrow /></button>
+    </div>
+    <ResumeViewer />
+    <ResumeSheet standalone />
+  </main>;
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header"><div className="header-inner">
+    <header className="site-header" onKeyDown={event => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+        document.getElementById('menu-toggle')?.focus();
+      }
+    }}><div className="header-inner">
       <a className="wordmark" href="#top" aria-label="Aaron Cao, back to top">aaron cao<span aria-hidden="true">.</span></a>
       <button id="menu-toggle" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={menuOpen ? 'm6 6 12 12M6 18 18 6' : 'M4 8h16M4 16h16'} stroke="currentColor" strokeWidth="1.5"/></svg></button>
       <nav id="site-nav" className={menuOpen ? 'site-nav is-open' : 'site-nav'} aria-label="Portfolio sections">{sections.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
@@ -100,8 +123,10 @@ export default function App() {
       <section id="summary" className="section container summary-section" aria-labelledby="summary-title">
         <h2 id="summary-title">Executive Summary</h2>
         <div className="section-body">
-          <p className="summary-text" data-content="summary"><Cited text={summary}/></p>
-          <Connection>Science Mission Directorate, Earth observation, and the Data, IT, and Cyber career area.[1][2][3]</Connection>
+          <div className="summary-text" data-content="summary">
+            {summary.split('\n\n').map(paragraph => <p key={paragraph}><Cited text={paragraph}/></p>)}
+          </div>
+          <Connection>Earth observation and the Data, IT, and Cyber career area.[7][1]</Connection>
         </div>
       </section>
 
@@ -110,6 +135,10 @@ export default function App() {
       <section id="projects" className="section projects-section container" aria-labelledby="projects-title">
         <h2 id="projects-title" className="section-intro">Experiences & Projects</h2>
         {experiences.map(project => <article id={project.id} className="project" key={project.id}>
+          <header className="project-heading">
+            <h3>{project.title}</h3>
+            <p className="project-role">{project.role}</p>
+          </header>
           <figure className="project-art">
             <ImageFrame image={project.image} />
             <figcaption className="project-art-caption">
@@ -118,8 +147,6 @@ export default function App() {
             </figcaption>
           </figure>
           <div className="project-body">
-            <h3>{project.title}</h3>
-            <p className="project-role">{project.role}</p>
             <h4>Applied skills</h4>
             <p data-description={project.id}><Cited text={project.description.join(' ')}/></p>
             <h4>NASA and aerospace relevance</h4>
