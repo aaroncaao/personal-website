@@ -19,9 +19,9 @@ export const identity = {
   program: 'NCAS 2026–27',
 };
 
-export const summary = `I study data science at Orange Coast College and want to build machine learning tools that help NASA scientists interpret satellite imagery.[7] My coursework in statistics, linear algebra, and calculus gives me a foundation for testing models. SQL and C++ give me practice working with data and writing programs.
+export const summary = `I study data science at Orange Coast College and am most interested in computer vision with satellite imagery at NASA.[7] My coursework in statistics, linear algebra, and calculus gives me a foundation for data science. SQL and C++ give me practice working with data and writing programs.
 
-For EuroSAT, I trained a model to classify land cover and found that imagery from a different source could throw off its predictions. On CoAudit, I worked on both the dashboard and the backend that tracks test results for code changes. Tutoring statistics has helped me explain the reasoning behind a result. I plan to transfer to a University of California campus in fall 2027.
+For EuroSAT, I trained a model to classify land cover and found that imagery from a different source could throw off its predictions. On CoAudit, I worked on both the dashboard and the backend that tracks GitHub commits for AI code changes. Tutoring statistics has helped me explain the reasoning behind a result. I plan to transfer to a University of California campus in fall 2027.
 
 While I prepare to transfer, I want to get better at working with geospatial data and checking how models perform on unfamiliar imagery. I plan to pursue a NASA or industry data internship where I can put those skills to work.`;
 
@@ -111,7 +111,7 @@ export const pathway = [
   ['Statistics + tutoring', 'Inference and communication', 'Mission data analysis and collaboration', [1]],
   ['C++ data structures', 'Systems programming', 'Flight and ground software pathways', [3]],
   ['EuroSAT', 'Computer vision and geospatial data', 'Earth observation and remote sensing', [7, 5]],
-  ['CoAudit', 'Change tracking and review', 'Software assurance and reliable AI', [9]],
+  ,
 ] as const;
 
 export const timeline = [
