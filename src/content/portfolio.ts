@@ -19,21 +19,21 @@ export const identity = {
   program: 'NCAS 2026–27',
 };
 
-export const summary = `I study data science at Orange Coast College and am most interested in computer vision with satellite imagery at NASA.[7] My coursework in statistics, linear algebra, and calculus gives me a foundation for data science. SQL and C++ give me practice working with data and writing programs.
+export const summary = `I study data science at Orange Coast College and want to build computer vision models for satellite imagery. At NASA, I’m interested in Earth observation work within the Science Mission Directorate.[7][11] I’d like to use imagery from missions such as Landsat to study changes in land cover. My coursework in statistics, linear algebra, and calculus gives me a foundation for data science. SQL and C++ give me practice working with data and writing programs.
 
 For EuroSAT, I trained a model to classify land cover and found that imagery from a different source could throw off its predictions. On CoAudit, I worked on both the dashboard and the backend that tracks GitHub commits for AI code changes. Tutoring statistics has helped me explain the reasoning behind a result. I plan to transfer to a University of California campus in fall 2027.
 
 While I prepare to transfer, I want to get better at working with geospatial data and checking how models perform on unfamiliar imagery. I plan to pursue a NASA or industry data internship where I can put those skills to work.`;
 
 export const skills = [
-  { name: 'Python & data analysis', evidence: 'Python certification · pandas · scikit-learn', relevance: 'Analyzing and modeling mission-scale datasets.[5]', group: 'Data foundations' },
-  { name: 'Machine learning', evidence: 'CNNs · transfer learning · model evaluation', relevance: 'Developing models for complex aerospace problems.[3]', group: 'Model development' },
+  { name: 'Python & data analysis', evidence: 'Python certification · pandas · scikit-learn', relevance: 'Processing datasets, as data scientists do at NASA Goddard.[8]', group: 'Data foundations' },
+  { name: 'Machine learning', evidence: 'CNNs · transfer learning · model evaluation', relevance: 'Training and testing land cover classifiers on satellite imagery.', group: 'Model development' },
   { name: 'Computer vision', evidence: 'Satellite imagery · geospatial classification', relevance: 'Interpreting Earth observation and remote sensing data.[7]', group: 'Model development' },
-  { name: 'SQL & databases', evidence: 'Business Analytics · PostgreSQL', relevance: 'Organizing, querying, and making operational data useful.', group: 'Data foundations' },
+  { name: 'SQL & databases', evidence: 'Business Analytics · PostgreSQL', relevance: 'Organizing and querying data', group: 'Data foundations' },
   { name: 'Statistics & probability', evidence: 'Hypothesis testing · ANOVA · sampling', relevance: 'Validating scientific results and evaluating uncertainty.', group: 'Data foundations' },
   { name: 'Mathematical foundations', evidence: 'Linear algebra · multivariable calculus', relevance: 'Building foundations for machine learning and image processing.', group: 'Data foundations' },
   { name: 'MLOps & deployment', evidence: 'FastAPI · Docker · CI · cloud hosting', relevance: 'Turning code into reliable, usable systems.', group: 'Reliable systems' },
-  { name: 'Verification & communication', evidence: 'Code risk review · statistics tutoring', relevance: 'Making technical work trustworthy and understandable across teams.[1]', group: 'Reliable systems' },
+  { name: 'Verification & communication', evidence: 'Code risk review · statistics tutoring', relevance: 'Documenting changes and sharing what the results mean across teams.[3]', group: 'Reliable systems' },
 ];
 
 export type Experience = {
@@ -58,8 +58,9 @@ export const experiences: Experience[] = [
       'I traced the problem to differences in color and contrast and adjusted each color channel to match EuroSAT before running the model again.',
     ],
     alignment: [
-      'NASA Earth Observatory describes how satellite images are used to map land cover, and NASA Spinoff shows how Landsat imagery can help monitor agricultural water use.[4][8]',
-      'The Milan test showed me why I need to check model predictions when imagery comes from a new source, a skill I want to apply to NASA Earth observation data.[7]',
+      'NASA Spinoff highlights agricultural water monitoring as one use of Landsat imagery.[4]',
+      'My Milan test showed me how much predictions can change when the imagery source changes.',
+      'I want to test land cover models on imagery from different regions and sensors before using them to map changes on the ground.',
     ],
   },
   {
@@ -77,8 +78,8 @@ export const experiences: Experience[] = [
       'On the Python backend, I updated the webhook handler to account for CI results that arrive before CoAudit has recorded the corresponding pull request.',
     ],
     alignment: [
-      'NASA’s Software Engineering Handbook calls for tracking software changes and checking that they were reviewed and tested.[9]',
-      'I want to apply that same attention to change history and test records when building software that processes satellite data.',
+      'NASA Force emphasizes collaboration across teams and disciplines.[3]',
+      'I want to use what I learned about tracking changes and test results to help science and engineering teams review the software that processes data.',
     ],
   },
   {
@@ -97,37 +98,36 @@ export const experiences: Experience[] = [
       'Tutoring has strengthened both my statistical reasoning and my ability to communicate technical ideas clearly.',
     ],
     alignment: [
-      'NASA describes a workforce of scientists, engineers, IT specialists, and other professionals working together.[1]',
-      'Statistical reasoning supports mission data analysis and machine learning evaluation.',
-      'NASA’s career resources highlight roles such as technologist and mathematician that depend on these skills.[6]',
-      'Teaching also develops the knowledge sharing and mentorship described by NASA Force.[3]',
+      'O*NET’s Remote Sensing Scientists and Technologists profile lists statistical analysis and presenting results among the tasks of the role.[9]',
+      'In NASA Goddard’s career spotlight series, remote sensing scientist Ameni Mkaouar describes using Python to process satellite imagery and working with colleagues to troubleshoot methods.[8]',
+      'Tutoring gives me practice explaining why I trust a result and where the uncertainty is, which I can carry into discussions about model performance.',
     ],
   },
 ];
 
 export const pathway = [
   ['Linear Algebra + Calculus 3', 'Matrix methods, ML foundations', 'Satellite imagery analysis and image processing', [7, 8]],
-  ['Business Analytics', 'SQL and data analysis', 'Data, IT, and Cyber career pathways', [1]],
-  ['Statistics + tutoring', 'Inference and communication', 'Mission data analysis and collaboration', [1]],
-  ['C++ data structures', 'Systems programming', 'Flight and ground software pathways', [3]],
-  ['EuroSAT', 'Computer vision and geospatial data', 'Earth observation and remote sensing', [7, 5]],
-  ,
+  ['Business Analytics', 'SQL and data analysis', 'Managing geospatial datasets', [9]],
+  ['Statistics + tutoring', 'Inference and communication', 'Evaluating and explaining remote sensing results', [6, 8, 9]],
+  ['C++ data structures', 'Systems programming', 'Building software for scientific data processing', [1, 9]],
+  ['EuroSAT', 'Computer vision and geospatial data', 'Land cover mapping with satellite imagery', [9]],
 ] as const;
 
 export const timeline = [
-  { when: 'Now → Fall 2027', title: 'UC transfer preparation', text: 'Complete NCAS, deepen my coursework, and prepare to transfer to a UC campus. UC Berkeley is my top choice.' },
-  { when: 'Before 2029', title: 'Internship', text: 'Pursue a NASA OSTEM or Pathways internship, or an ML/data internship at a local startup.[2]' },
-  { when: 'Long term', title: 'Machine learning engineering', text: 'Work in AI and machine learning engineering, with a focus on satellite data and dependable aerospace systems.' },
+  { when: 'Now → Fall 2027', title: 'UC transfer preparation', text: 'Prepare to transfer to a UC campus, with UC Berkeley as my top choice' },
+  { when: 'Before 2029', title: 'Internship', text: 'Look for an internship through NASA OSTEM or NASA Pathways. I’m also considering machine learning or data internships at local startups.[2]' },
+  { when: 'Long term', title: 'Machine learning engineering', text: 'Land a role in AI/ML engineering, preferably in computer vision' }
 ];
 
 export const references = [
   { id: 1, org: 'NASA', title: 'Careers at NASA', url: 'https://www.nasa.gov/careers/' },
   { id: 2, org: 'NASA', title: 'NASA Internship Programs', url: 'https://www.nasa.gov/learning-resources/internship-programs/' },
   { id: 3, org: 'NASA', title: 'NASA Force', url: 'https://www.nasa.gov/careers/nasaforce/' },
-  { id: 4, org: 'NASA Spinoff', title: 'Satellite Imagery Sheds Light on Agricultural Water Use', url: 'https://spinoff.nasa.gov/Spinoff2017/ee_3.html' },
-  { id: 5, org: 'NASA', title: 'Technology Transfer Portal', url: 'https://technology.nasa.gov/' },
+  { id: 4, org: 'NASA', title: 'NASA Spinoff', url: 'https://spinoff.nasa.gov/' },
+  { id: 5, org: 'NASA', title: 'NASA Technology Transfer Program', url: 'https://technology.nasa.gov/' },
   { id: 6, org: 'NASA', title: 'Next Gen STEM for Careers', url: 'https://www.nasa.gov/learning-resources/next-gen-stem-for-careers/' },
-  { id: 7, org: 'NASA Science', title: 'Earth Science', url: 'https://science.nasa.gov/earth/' },
-  { id: 8, org: 'NASA Earth Observatory', title: 'Land Cover Classification', url: 'https://science.nasa.gov/earth/earth-observatory/land-cover-classification/' },
-  { id: 9, org: 'NASA Software Engineering Handbook', title: 'SWE-080 — Track and Evaluate Changes', url: 'https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695459/SWE-080+-+Track+and+Evaluate+Changes' },
+  { id: 7, org: 'NASA', title: 'Overview of NASA’s Missions', url: 'https://www.nasa.gov/nasa-missions/' },
+  { id: 8, org: 'NASA Goddard Space Flight Center', title: 'Early Career Scientist Spotlights', url: 'https://science.gsfc.nasa.gov/600/ECSS/index.html' },
+  { id: 9, org: 'U.S. Department of Labor', title: 'O*NET OnLine', url: 'https://www.onetonline.org/' },
+  { id: 10, org: 'NASA', title: 'NASA Directorates', url: 'https://www.nasa.gov/directorates/' },
 ];

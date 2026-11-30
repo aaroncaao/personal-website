@@ -99,6 +99,13 @@
 .reference-title { align-items: baseline; }
 .reference-title .arrow { align-self: start; margin-top: 0.28em; }
 
+.resume-context {
+  max-width: 50ch;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
 @media screen {
   .resume-only-actions { flex-wrap: wrap; gap: 8px 16px; }
 }
@@ -108,5 +115,11 @@
 }
 
 @media print {
+  .resume-context {
+    max-width: none;
+    margin-top: 8px;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
   .references-list li:target { border-top-color: var(--stone); background: none; }
 }
